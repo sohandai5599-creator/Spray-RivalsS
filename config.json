@@ -1,0 +1,31 @@
+{
+  "allowed_ips": [
+    "127.0.0.1",
+    "::1",
+    "43.231.208.137"
+  ],
+  "allow_executor_ua": true,
+  "executor_ua_keywords": [
+    "Roblox",
+    "Synapse",
+    "Fluxus",
+    "Script-Ware",
+    "ScriptWare",
+    "Krnl",
+    "Wave",
+    "Solara",
+    "Electron",
+    "Comet",
+    "Delta",
+    "CodeX",
+    "Trigon",
+    "Oxygen",
+    "Lua",
+    "HttpGet",
+    "executor"
+  ],
+  "reject_message": "fuck off skids Angle daddy on top",
+  "bind_host": "0.0.0.0",
+  "bind_port": 8787,
+  "script_path": "data/script.lua"
+}
