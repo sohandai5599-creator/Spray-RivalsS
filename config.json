@@ -4,7 +4,7 @@
     "::1",
     "43.231.208.137"
   ],
-  "allow_executor_ua": true,
+  "allow_executor_ua": false,
   "executor_ua_keywords": [
     "Roblox",
     "Synapse",
