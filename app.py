@@ -40,22 +40,26 @@ def ua_allowed(ua: str, keywords: list[str]) -> bool:
     return False
 
 
+import hmac
+
 def is_allowed(req: Request, cfg: dict) -> bool:
     ip = client_ip(req)
-    allowed = set(cfg.get("allowed_ips") or [])
-    if ip in allowed:
+    allowed_ips = set(cfg.get("allowed_ips") or [])
+    if ip in allowed_ips:
         return True
-    # CIDR-less exact match only; also allow private LAN if configured
-    if cfg.get("allow_executor_ua", True):
-        ua = req.headers.get("User-Agent", "")
-        if ua_allowed(ua, cfg.get("executor_ua_keywords") or []):
-            return True
-        # loadstring/HttpGet from some executors: no UA but has Roblox-related headers is rare
-        # Optional: shared secret header so only your loader works
-        secret = cfg.get("shared_secret") or os.environ.get("VOIDGATE_SECRET")
-        if secret and req.headers.get("X-Void-Key") == secret:
-            return True
-    return False
+
+    # Require a valid key from config.json ("allowed_keys": ["key1", "key2"])
+    # or VOIDGATE_SECRET env var — never fall back to User-Agent
+    provided_key = req.headers.get("X-Void-Key", "")
+    if not provided_key:
+        return False
+
+    valid_keys = cfg.get("allowed_keys") or []
+    env_secret = os.environ.get("VOIDGATE_SECRET")
+    if env_secret:
+        valid_keys.append(env_secret)
+
+    return any(hmac.compare_digest(provided_key, k) for k in valid_keys if k)
 
 
 app = Flask(__name__)
