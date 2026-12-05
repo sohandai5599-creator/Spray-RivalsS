@@ -4,9 +4,9 @@
     "::1",
     "43.231.208.137"
   ],
-  "allow_executor_ua": false,
+  {
+  "allow_executor_ua": true,
   "executor_ua_keywords": [
-    "Roblox",
     "Synapse",
     "Fluxus",
     "Script-Ware",
@@ -20,9 +20,31 @@
     "CodeX",
     "Trigon",
     "Oxygen",
-    "Lua",
     "executor"
   ],
+  "block_deobfuscator_ua": true,
+  "deobfuscator_ua_keywords": [
+    "deobfuscator",
+    "deob",
+    "unobfuscate",
+    "unobfuscator",
+    "beautifier",
+    "minifier",
+    "webbrowser",
+    "curl",
+    "wget",
+    "python-requests",
+    "postman",
+    "insomnia",
+    "browser",
+    "chrome",
+    "firefox",
+    "edge",
+    "safari"
+  ]
+}
+
+
   "reject_message": "fuck off skids Angle daddy on top",
   "bind_host": "0.0.0.0",
   "bind_port": 8787,
