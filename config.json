@@ -4,7 +4,6 @@
     "::1",
     "43.231.208.137"
   ],
-  {
   "allow_executor_ua": true,
   "executor_ua_keywords": [
     "Synapse",
@@ -22,6 +21,7 @@
     "Oxygen",
     "executor"
   ],
+  "default_action": "allow",
   "block_deobfuscator_ua": true,
   "deobfuscator_ua_keywords": [
     "deobfuscator",
@@ -30,21 +30,48 @@
     "unobfuscator",
     "beautifier",
     "minifier",
-    "webbrowser",
+    "ast",
+    "luaparse",
+    "moonsec",
     "curl",
     "wget",
     "python-requests",
+    "httpie",
     "postman",
     "insomnia",
-    "browser",
-    "chrome",
-    "firefox",
-    "edge",
-    "safari"
-  ]
-}
-
-
+    "headless",
+    "puppeteer",
+    "playwright",
+    "selenium",
+    "bot",
+    "spider",
+    "crawl"
+  ],
+  "block_vm_ua": true,
+  "vm_ua_keywords": [
+    "virtualbox",
+    "vmware",
+    "vbox",
+    "qemu",
+    "kvm",
+    "xen",
+    "hyperv",
+    "parallels",
+    "wine",
+    "box86",
+    "box64",
+    "bochs",
+    "sandbox",
+    "emu",
+    "emulator",
+    "bluestacks",
+    "nox",
+    "ldplayer",
+    "memu",
+    "mumu",
+    "android-x86",
+    "termux"
+  ],
   "reject_message": "fuck off skids Angle daddy on top",
   "bind_host": "0.0.0.0",
   "bind_port": 8787,
